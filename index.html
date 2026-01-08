@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Homeopático - Lista de Precios 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .sidebar-active {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            border-left: 4px solid #10b981;
+        }
+        .text-farmacia { color: #10b981; }
+        .text-publico { color: #2563eb; }
+        
+        .hover-row {
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .hover-row:hover {
+            background-color: #f1f5f9 !important;
+            border-color: #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center border border-slate-100 overflow-hidden">
+                    <i data-lucide="leaf" class="text-farmacia w-8 h-8"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-800 leading-none uppercase">Mundo Homeopático</h1>
+                    <p class="text-[10px] font-bold text-farmacia tracking-[0.2em] uppercase mt-1">Lista de Precios 2026</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-6">
+                <a href="https://www.instagram.com/mundohomeopatico" target="_blank" class="flex items-center gap-2 text-sm text-slate-500 hover:text-pink-600 transition-colors">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>@mundohomeopatico</span>
+                </a>
+                <a href="https://wa.me/573176687050" target="_blank" class="flex items-center gap-2 text-sm text-slate-500 hover:text-green-600 transition-colors font-medium">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 0 5.414 0 12.05c0 2.123.552 4.197 1.602 6.02L0 24l6.117-1.605a11.79 11.79 0 005.925 1.586h.005c6.635 0 12.049-5.415 12.049-12.05a11.782 11.782 0 00-3.511-8.527z"/></svg>
+                    <span>3176687050</span>
+                </a>
+                <a href="https://www.mhmundohomeopatico.com" target="_blank" class="flex items-center gap-2 bg-slate-900 text-white px-5 py-2 rounded-full text-[11px] font-bold hover:bg-emerald-600 transition-all">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span>WWW.MHMUNDOHOMEOPATICO.COM</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Buscador -->
+        <div class="mb-10 max-w-xl mx-auto relative group">
+            <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <input type="text" id="mainSearch" onkeyup="filterItems()" placeholder="Buscar medicamento o línea..." 
+                class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm focus:ring-4 focus:ring-emerald-50 focus:border-farmacia outline-none transition-all text-sm font-medium">
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Navegación lateral -->
+            <aside class="lg:w-72 flex-shrink-0">
+                <div class="sticky top-28 space-y-4 bg-white p-3 rounded-2xl border border-slate-100 shadow-sm max-h-[80vh] overflow-y-auto">
+                    
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-4 py-2">De Nuestra Farmacia</p>
+                        <nav class="space-y-0.5">
+                            <a href="#prep-farmacia" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> Homeopáticos
+                            </a>
+                            <a href="#florales-sistemas" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="flower" class="w-3.5 h-3.5"></i> Esencias (Sistemas)
+                            </a>
+                            <a href="#oligo-d7" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="component" class="w-3.5 h-3.5"></i> Oligoelementos D7
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-50">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-4 py-2">Línea Mundo Homeopático</p>
+                        <nav class="space-y-0.5">
+                            <a href="#esenciales-d4" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="package" class="w-3.5 h-3.5"></i> Esenciales D4
+                            </a>
+                            <a href="#especiales" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="star" class="w-3.5 h-3.5"></i> Especiales
+                            </a>
+                            <a href="#capilar" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Cuidado Capilar
+                            </a>
+                            <a href="#capsulas" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="pill" class="w-3.5 h-3.5"></i> Cápsulas
+                            </a>
+                            <a href="#topicos-mh" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="droplet" class="w-3.5 h-3.5"></i> Cremas y Geles
+                            </a>
+                            <a href="#elixires" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="wine" class="w-3.5 h-3.5"></i> Elíxires
+                            </a>
+                            <a href="#alimentos" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i> Alimentos Invima
+                            </a>
+                            <a href="#oligo-k7" class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                                <i data-lucide="layers" class="w-3.5 h-3.5"></i> Oligoelementos K7
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Contenido Principal -->
+            <div class="flex-grow space-y-16" id="catalogBody">
+
+                <!-- GRUPO 1: DE NUESTRA FARMACIA -->
+                <div class="space-y-12">
+                    <div class="border-l-4 border-slate-200 pl-6">
+                        <h2 class="text-2xl font-black text-slate-800 tracking-tight uppercase">De Nuestra Farmacia</h2>
+                        <p class="text-sm text-slate-500 mt-1">Preparaciones según prescripción (Unicista, Pluralista, Complejista)</p>
+                    </div>
+
+                    <!-- Homeopáticos Magistrales/Oficinales -->
+                    <section id="prep-farmacia" class="section-group scroll-mt-32 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase">Oficinales y Multipotencias (30ml)</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest">
+                                    <tr>
+                                        <th class="px-6 py-4 text-slate-400">Dilución / Escala</th>
+                                        <th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th>
+                                        <th class="px-6 py-4 text-right text-publico">Precio Público</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">2 a 99 (D, X, CH, K)</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 23.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 43.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">100 a 999 (D, X, CH, K)</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 28.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 48.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold italic">Multipotencias 3-200</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 30.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 50.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold italic">10000+ (D, CH, LM)</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 45.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 68.000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase">Magistrales (Mezclas)</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest">
+                                    <tr>
+                                        <th class="px-6 py-4 text-slate-400">Presentación</th>
+                                        <th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th>
+                                        <th class="px-6 py-4 text-right text-publico">Precio Público</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Gotas x 30 ml / Glóbulos x 30g</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 33.500</td><td class="px-6 py-4 text-right font-bold text-publico">$ 54.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Crema o Gel x 120 g</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 38.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 56.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Elixir x 240 ml</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 39.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 60.000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Esencias Florales Sistemas -->
+                    <section id="florales-sistemas" class="section-group scroll-mt-32">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100">
+                                <h3 class="text-sm font-bold text-slate-700 uppercase">Esencias Florales (Bach, Australianas, Amazonas)</h3>
+                            </div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest">
+                                    <tr><th class="px-6 py-4 text-slate-400">Presentación</th><th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th><th class="px-6 py-4 text-right text-publico">Precio Público</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="item-row hover-row"><td class="px-6 py-4">Gotas o Spray x 30 ml</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 18.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 28.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4">Glóbulos x 30 g</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 21.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 31.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 italic font-medium">Primera Dilución (Terapeutas)</td><td class="px-6 py-4 text-right font-bold text-farmacia">-</td><td class="px-6 py-4 text-right font-bold text-publico">$ 57.000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Oligoelementos D7 -->
+                    <section id="oligo-d7" class="section-group scroll-mt-32">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase">Oligoelementos D7</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest">
+                                    <tr><th class="px-6 py-4 text-slate-400">Composición (Individual/Mezcla)</th><th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th><th class="px-6 py-4 text-right text-publico">Precio Público</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Gotas x 30 ml / Glóbulos x 30g</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 19.500</td><td class="px-6 py-4 text-right font-bold text-publico">$ 36.000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- GRUPO 2: LÍNEA MUNDO HOMEOPÁTICO -->
+                <div class="space-y-12">
+                    <div class="border-l-4 border-farmacia pl-6">
+                        <h2 class="text-2xl font-black text-slate-800 tracking-tight uppercase">Línea Mundo Homeopático</h2>
+                        <p class="text-sm text-slate-500 mt-1">Formulaciones propias con disponibilidad inmediata</p>
+                    </div>
+
+                    <!-- Esenciales D4 (Listado Largo) -->
+                    <section id="esenciales-d4" class="section-group scroll-mt-32 space-y-4">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100 flex justify-between items-center">
+                                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Homeopáticos Esenciales D4</h3>
+                                <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-bold">STOCK PERMANENTE</span>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-[11px] text-slate-400 mb-6 uppercase font-bold tracking-tighter">Listado D4 (Abies a Zingiber):</p>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-y-2 text-[10px] text-slate-500 mb-8 px-2 py-4 bg-slate-50 rounded-xl">
+                                    <span>• Abies</span><span>• Aloe</span><span>• Apis</span><span>• Arnica</span>
+                                    <span>• Belladonna</span><span>• Berberis</span><span>• Bryonia</span><span>• Calendula</span>
+                                    <span>• Chelidonium</span><span>• Echinacea</span><span>• Gelsemium</span><span>• Hamamelis</span>
+                                    <span>• Hydrastis</span><span>• Ipeca</span><span>• Juglans</span><span>• Lycopodium</span>
+                                    <span>• Melissa</span><span>• Nux Vomica</span><span>• Pulsatilla</span><span>• Ruta</span>
+                                    <span>• Sambucus</span><span>• Taraxacum</span><span>• Thuja</span><span>• Zingiber</span>
+                                </div>
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                        <tr><th class="px-4 py-2">Presentación</th><th class="px-4 py-2 text-right text-farmacia">Farmacia</th><th class="px-4 py-2 text-right text-publico">Público</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-50">
+                                        <tr class="item-row hover-row"><td class="px-4 py-3 font-semibold">Gotas / Spray / Glóbulos x 30 ml</td><td class="px-4 py-3 text-right font-bold text-farmacia">$ 33.500</td><td class="px-4 py-3 text-right font-bold text-publico">$ 54.000</td></tr>
+                                        <tr class="item-row hover-row"><td class="px-4 py-3 font-semibold">Tabletas x 90</td><td class="px-4 py-3 text-right font-bold text-farmacia">$ 40.000</td><td class="px-4 py-3 text-right font-bold text-publico">$ 63.000</td></tr>
+                                        <tr class="item-row hover-row"><td class="px-4 py-3 font-semibold">Viales Bebibles / Nebulizables x 12</td><td class="px-4 py-3 text-right font-bold text-farmacia">$ 31.000</td><td class="px-4 py-3 text-right font-bold text-publico">$ 44.000</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Especiales (Sin cápsulas) -->
+                    <section id="especiales" class="section-group scroll-mt-32">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase">Homeopáticos Especiales</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                    <tr><th class="px-6 py-4">Medicamento</th><th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th><th class="px-6 py-4 text-right text-publico">Precio Público</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Allium cepa D4 (Gotas óticas)</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 21.500</td><td class="px-6 py-4 text-right font-bold text-publico">$ 36.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Argentum (Plata Coloidal) 100ml</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 32.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 53.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Vitex D3 / Conium D4 (30ml)</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 50.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 76.000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+<!-- Cuidado Capilar -->
+<section id="capilar" class="section-group scroll-mt-32">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-slate-700 uppercase">Cuidado Capilar</h3>
+        </div>
+        <div class="p-6">
+            <p class="text-sm text-slate-600 mb-4">
+                Productos especializados para el cuidado del cabello. Consulte nuestro vademécum para información detallada de cada producto.
+            </p>
+            <div class="bg-slate-50 rounded-xl p-4 text-center">
+                <p class="text-xs text-slate-500 italic">Consulte disponibilidad y precios específicos</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+                    <!-- Cápsulas (Sección aparte) -->
+                    <section id="capsulas" class="section-group scroll-mt-32">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase">Línea Cápsulas</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                    <tr><th class="px-6 py-4">Medicamento / Presentación</th><th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th><th class="px-6 py-4 text-right text-publico">Precio Público</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Harpagophytum D4 (Cáps. x 90)</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 64.500</td><td class="px-6 py-4 text-right font-bold text-publico">$ 92.000</td></tr>
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">Silicea D4 / Uranium D4 (Cáps. x 90)</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 50.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 73.000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Tópicos, Geles y Cremas MH -->
+                    <section id="topicos-mh" class="section-group scroll-mt-32 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase tracking-widest">Cremas (120g)</h3></div>
+                            <div class="p-6 item-row hover-row border-b border-slate-50 flex flex-col md:flex-row justify-between items-center gap-4">
+                                <div><p class="font-bold text-slate-800">Árnica, Caléndula, Hamamelis, etc.</p><p class="text-[9px] text-slate-400 uppercase font-bold tracking-widest">Línea MH Materias Primas</p></div>
+                                <div class="flex gap-10">
+                                    <div class="text-right">
+                                        <p class="text-[9px] font-bold text-slate-400 uppercase">Farmacia</p>
+                                        <p class="text-lg font-bold text-farmacia">$ 38.000</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[9px] font-bold text-slate-400 uppercase">Público</p>
+                                        <p class="text-lg font-bold text-publico">$ 56.000</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase tracking-widest">Geles (120g)</h3></div>
+                            <div class="p-6 item-row hover-row border-b border-slate-50 flex flex-col md:flex-row justify-between items-center gap-4">
+                                <div><p class="font-bold text-slate-800">Aesculus, Fucus, Thuja, etc.</p><p class="text-[9px] text-slate-400 uppercase font-bold tracking-widest">Línea MH Materias Primas</p></div>
+                                <div class="flex gap-10">
+                                    <div class="text-right">
+                                        <p class="text-[9px] font-bold text-slate-400 uppercase">Farmacia</p>
+                                        <p class="text-lg font-bold text-farmacia">$ 38.000</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[9px] font-bold text-slate-400 uppercase">Público</p>
+                                        <p class="text-lg font-bold text-publico">$ 56.000</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+<!-- Elíxires -->
+<section id="elixires" class="section-group scroll-mt-32">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-slate-700 uppercase">Elíxires x 240 ml</h3>
+        </div>
+        <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <tr>
+                    <th class="px-6 py-4">Medicamento</th>
+                    <th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th>
+                    <th class="px-6 py-4 text-right text-publico">Precio Público</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                <tr class="item-row hover-row">
+                    <td class="px-6 py-4 font-bold">Abies - Ipeca - Zingiber</td>
+                    <td class="px-6 py-4 text-right font-bold text-farmacia">$ 39.000</td>
+                    <td class="px-6 py-4 text-right font-bold text-publico">$ 60.000</td>
+                </tr>
+                <tr class="item-row hover-row">
+                    <td class="px-6 py-4 font-bold">Cúrcuma</td>
+                    <td class="px-6 py-4 text-right font-bold text-farmacia">$ 44.000</td>
+                    <td class="px-6 py-4 text-right font-bold text-publico">$ 66.000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+                    <!-- Alimentos Registro Invima -->
+                    <section id="alimentos" class="section-group scroll-mt-32">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-farmacia border border-slate-100">
+                                <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-slate-800 uppercase">Alimentos Registro Invima</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="item-row bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover-row flex flex-col justify-between">
+                                <div><span class="text-[10px] font-bold text-farmacia uppercase tracking-widest">Adaptógenos</span><h3 class="font-bold text-slate-800 text-lg">ADAPMIX x 90 Tab</h3></div>
+                                <div class="mt-6 flex justify-between border-t border-slate-50 pt-4"><div><p class="text-[9px] font-bold text-slate-400 uppercase">Farmacia</p><p class="text-lg font-bold text-farmacia">$ 40.000</p></div><div class="text-right"><p class="text-[9px] font-bold text-slate-400 uppercase">Público</p><p class="text-lg font-bold text-publico">$ 65.000</p></div></div>
+                            </div>
+                            <div class="item-row bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover-row flex flex-col justify-between">
+                                <div><span class="text-[10px] font-bold text-farmacia uppercase tracking-widest">Probióticos</span><h3 class="font-bold text-slate-800 text-lg">IMPROGX x 60 Und</h3></div>
+                                <div class="mt-6 flex justify-between border-t border-slate-50 pt-4"><div><p class="text-[9px] font-bold text-slate-400 uppercase">Farmacia</p><p class="text-lg font-bold text-farmacia">$ 69.000</p></div><div class="text-right"><p class="text-[9px] font-bold text-slate-400 uppercase">Público</p><p class="text-lg font-bold text-publico">$ 100.000</p></div></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Oligoelementos K7 -->
+                    <section id="oligo-k7" class="section-group scroll-mt-32">
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100"><h3 class="text-sm font-bold text-slate-700 uppercase">Oligoelementos K7</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50/30 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                    <tr><th class="px-6 py-4">Combinaciones por Diátesis</th><th class="px-6 py-4 text-right text-farmacia">Precio Farmacia</th><th class="px-6 py-4 text-right text-publico">Precio Público</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="item-row hover-row"><td class="px-6 py-4 font-bold">K7 Gotas x 30 ml</td><td class="px-6 py-4 text-right font-bold text-farmacia">$ 30.000</td><td class="px-6 py-4 text-right font-bold text-publico">$ 49.500</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-100 mt-20 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm font-bold text-slate-600 mb-2 tracking-tight">© 2026 Mundo Homeopático - Todos los derechos reservados.</p>
+            <p class="text-xs text-slate-400 font-medium tracking-tight">Precios sujetos a cambios. Consulte disponibilidad.</p>
+            <div class="flex justify-center gap-8 mt-8 opacity-20">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function filterItems() {
+            const query = document.getElementById('mainSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('.item-row');
+            const sectionGroups = document.querySelectorAll('.section-group');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? "" : "none";
+            });
+
+            sectionGroups.forEach(section => {
+                const visible = section.querySelectorAll('.item-row:not([style*="display: none"])').length;
+                section.style.display = (visible > 0 || query === "") ? "" : "none";
+            });
+        }
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section-group');
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach(section => {
+                if (pageYOffset >= (section.offsetTop - 180)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('sidebar-active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('sidebar-active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
